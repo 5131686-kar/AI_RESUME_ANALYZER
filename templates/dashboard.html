@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center text-primary mb-4">
+    Dashboard
+</h1>
+
+{% if message %}
+
+<div class="alert alert-success">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="row">
+
+```
+<!-- Upload Resume -->
+<div class="col-md-4 mb-4">
+    <div class="card shadow">
+        <div class="card-body text-center">
+
+            <h3>📄</h3>
+            <h5>Upload Resume</h5>
+            <p>Upload PDF or DOCX Resume</p>
+
+            <form method="POST"
+                  action="/resume/upload/"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input
+                    type="file"
+                    name="resume_file"
+                    class="form-control mb-3"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+                    Upload Resume
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- ATS Score -->
+<div class="col-md-4 mb-4">
+    <div class="card shadow">
+        <div class="card-body text-center">
+
+            <h3>🎯</h3>
+            <h5>ATS Score</h5>
+            <p>Your Resume ATS Score</p>
+
+            <h2 class="text-success">
+                {{ ats_score }}%
+            </h2>
+
+        </div>
+    </div>
+</div>
+
+<!-- Skills Found -->
+<div class="col-md-4 mb-4">
+    <div class="card shadow">
+        <div class="card-body text-center">
+
+            <h3>💡</h3>
+            <h5>Skills Found</h5>
+
+            <ul class="list-group">
+
+                {% if found_skills %}
+
+                    {% for skill in found_skills %}
+                    <li class="list-group-item">
+                        {{ skill }}
+                    </li>
+                    {% endfor %}
+
+                {% else %}
+
+                    <li class="list-group-item">
+                        No Skills Found
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+    </div>
+</div>
+```
+
+</div>
+
+{% endblock %}
